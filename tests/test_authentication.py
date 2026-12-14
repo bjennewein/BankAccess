@@ -1,14 +1,32 @@
+import asyncio
 import hashlib
 import json
 import secrets
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app import main
 from app.auth import PasswordRecord, load_passwords
 from app.data import USERS
 from scripts.generate_credentials import generate
+
+
+@pytest.mark.parametrize("exception_type", [RuntimeError, asyncio.CancelledError])
+def test_lifespan_cleans_up_on_exception(monkeypatch, exception_type):
+    app = FastAPI()
+    monkeypatch.setattr(main, "load_passwords", lambda _: {})
+
+    async def exercise_lifespan():
+        with pytest.raises(exception_type):
+            async with main.lifespan(app):
+                assert hasattr(app.state, "auth")
+                raise exception_type()
+
+        assert not hasattr(app.state, "auth")
+
+    asyncio.run(exercise_lifespan())
 
 
 def test_password_storage():

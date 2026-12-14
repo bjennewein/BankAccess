@@ -13,8 +13,10 @@ from .models import Account, LoginRequest, TokenResponse, User
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.auth = Auth(load_passwords(CREDENTIALS))
-    yield
-    del app.state.auth
+    try:
+        yield
+    finally:
+        del app.state.auth
 
 
 app = FastAPI(
