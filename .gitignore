@@ -1,0 +1,49 @@
+# Python environments and build outputs
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Tests, coverage and analysis
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+coverage-*.xml
+coverage.json
+coverage.lcov
+htmlcov/
+coverage/
+reports/
+.scannerwork/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+*.local
+config.local.*
+secrets/
+secrets.*
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editors and temporary files
+.idea/
+.vscode/
+.DS_Store
+*.log
+*.tmp
+*.swp
+*~
