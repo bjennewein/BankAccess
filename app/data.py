@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 
-from .models import Account
+from .models import Account, Role, User
 
 ACCOUNTS = {
     account.account_id: account
@@ -25,5 +25,15 @@ ACCOUNTS = {
             account_type="checking",
             balance=Decimal("875.50"),
         ),
+    )
+}
+
+USERS = {
+    user.user_id: user
+    for user in (
+        User("USR001", "customer1", Role.CUSTOMER),
+        User("USR002", "customer2", Role.CUSTOMER),
+        User("BNK001", "banker1", Role.BANKER, frozenset({"USR001"})),
+        User("ADM001", "admin1", Role.ADMINISTRATOR),
     )
 }
